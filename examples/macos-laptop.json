@@ -1,0 +1,44 @@
+{
+  "note": "Example for a Mac with one internal disk. The numbers are starting points, adjust them after two weeks of measuring.",
+  "machine": "my-laptop",
+  "volume": "/System/Volumes/Data",
+  "swap": "/System/Volumes/VM",
+  "stage_gib": {
+    "note": "Free space in GiB. Below cheapest: clean the cheap things. Below budget: everything. Below brake: start no heavy work.",
+    "cheapest": 40,
+    "budget": 25,
+    "brake": 15
+  },
+  "forecast_target_gib": 20,
+  "volumes": [
+    {"name": "internal", "path": "/System/Volumes/Data", "role": "hot", "kind": "internal", "reserve_gib": 20},
+    {"name": "external-ssd", "path": "/Volumes/Work", "role": "work", "kind": "external", "reserve_gib": 50}
+  ],
+  "keep_lists": ["~/.config/agentic-watchdog/keep.txt"],
+  "never_enter": ["private*", "~/Documents"],
+  "classes": [
+    {
+      "name": "App caches",
+      "owner": "me",
+      "paths": ["~/Library/Caches"],
+      "budget_gib": 5,
+      "run": "full",
+      "stage": 1,
+      "tool": "the clean command of the app that owns the cache",
+      "protects": "Caches of running apps stay",
+      "mode": "watch"
+    },
+    {
+      "name": "Worktrees",
+      "owner": "me",
+      "paths": ["~/worktrees"],
+      "budget_gib": 20,
+      "run": "full",
+      "stage": 2,
+      "tool": "git worktree, by hand",
+      "protects": "Work that is not pushed or not committed stays",
+      "mode": "off",
+      "off": {"reason": "turn on when you have checked the path", "since": "2027-01-01"}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="t d">
+  <title id="t">Agentic Watchdog</title>
+  <desc id="d">A disk drawn as a long bar, almost full. Agent 1 gets the last gap and a yes. Agent 2 needs the same space and waits.</desc>
+  <text x="38" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.5" fill="#f5f3ee">Agentic Watchdog</text>
+  <text x="40" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="27" fill="#bbc0c5">Is there room on the disk? Ask before you start.</text>
+  <rect x="40" y="226" width="880" height="72" rx="12" fill="none" stroke="#bbc0c5" stroke-width="2"/>
+  <rect x="48.0" y="234" width="139.3" height="56" rx="5" fill="#3a3f45"/>
+  <rect x="193.3" y="234" width="74.7" height="56" rx="5" fill="#3a3f45"/>
+  <rect x="274.1" y="234" width="177.0" height="56" rx="5" fill="#3a3f45"/>
+  <text x="362.6" y="269.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" fill="#bbc0c5">in use</text>
+  <rect x="457.1" y="234" width="123.2" height="56" rx="5" fill="#3a3f45"/>
+  <rect x="586.3" y="234" width="207.4" height="56" rx="5" fill="#d5f478" stroke="#101113" stroke-width="1.5"/>
+  <text x="856.8" y="269.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" fill="#bbc0c5">free</text>
+  <text x="690.0" y="269.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" fill="#101113">agent 1: <tspan font-weight="700">yes</tspan></text>
+  <rect x="712.6" y="162.0" width="207.4" height="56" rx="5" fill="none" stroke="#bbc0c5" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="816.3" y="197.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" fill="#f5f3ee">agent 2: <tspan font-weight="700">wait</tspan></text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 348" role="img" aria-labelledby="t d">
+  <title id="t">Two agents ask for the last 8 GiB</title>
+  <desc id="d">Terminal output. agent-1 asks for 8 GiB and gets yes with a lease, exit code 0. agent-2 asks for the same and gets wait, exit code 10.</desc>
+  <rect width="680" height="348" rx="10" fill="#191b1e"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'JetBrains Mono', monospace" font-size="14.5">
+    <text x="28" y="40" fill="#f5f3ee" font-weight="600" xml:space="preserve">$ awd can-start --need 8G --kind build --lease --owner agent-1</text>
+    <text x="28" y="64" fill="#bbc0c5" xml:space="preserve"><tspan fill="#d5f478" font-weight="700">yes:</tspan> 8.0 GiB for build on internal. This holds only for that volume,</text>
+    <text x="28" y="88" fill="#bbc0c5" xml:space="preserve">below /System/Volumes/Data</text>
+    <text x="28" y="112" fill="#bbc0c5" xml:space="preserve">  internal: fits, 13.8 GiB free afterwards</text>
+    <text x="28" y="136" fill="#bbc0c5" xml:space="preserve">  lease b4078223fddc on internal</text>
+    <text x="28" y="160" fill="#f5f3ee" font-weight="600" xml:space="preserve">$ echo $?</text>
+    <text x="28" y="184" fill="#bbc0c5" xml:space="preserve">0</text>
+    <text x="28" y="224" fill="#f5f3ee" font-weight="600" xml:space="preserve">$ awd can-start --need 8G --kind build --lease --owner agent-2</text>
+    <text x="28" y="248" fill="#bbc0c5" xml:space="preserve"><tspan fill="#d5f478" font-weight="700">wait:</tspan> 8.0 GiB for build on internal</text>
+    <text x="28" y="272" fill="#bbc0c5" xml:space="preserve">  internal: fits once active leases end, at the latest 2027-01-01 12:30</text>
+    <text x="28" y="296" fill="#f5f3ee" font-weight="600" xml:space="preserve">$ echo $?</text>
+    <text x="28" y="320" fill="#bbc0c5" xml:space="preserve">10</text>
+  </g>
+</svg>

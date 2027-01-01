@@ -1,0 +1,53 @@
+{
+  "note": "Every name, path, speed and price here is invented. Measure your own.",
+  "machine": "workstation",
+  "volume": "/",
+  "stage_gib": {"cheapest": 40, "budget": 25, "brake": 15},
+  "volumes": [
+    {
+      "name": "internal", "path": "/", "role": "hot", "kind": "internal",
+      "filesystem": "apfs", "encrypted": true,
+      "write_mib_s": 2000, "read_mib_s": 3000, "small_files_s": 5000,
+      "measured_on": "2030-01-15", "reserve_gib": 40,
+      "rejects": ["archive", "media"]
+    },
+    {
+      "name": "fast-ssd", "path": "/Volumes/FastSSD", "role": "bulk", "kind": "external",
+      "filesystem": "exfat", "encrypted": false,
+      "write_mib_s": 400, "read_mib_s": 500, "small_files_s": 150,
+      "measured_on": "2030-01-15", "reserve_gib": 50
+    },
+    {
+      "name": "work-image", "path": "/Volumes/Work", "role": "work", "kind": "image",
+      "filesystem": "apfs", "encrypted": true, "backed_by": "fast-ssd",
+      "write_mib_s": 350, "read_mib_s": 450, "small_files_s": 2000,
+      "measured_on": "2030-01-15", "reserve_gib": 10,
+      "note": "A growing disk image stored on fast-ssd"
+    },
+    {
+      "name": "nas", "path": "/Volumes/nas", "role": "cold", "kind": "network",
+      "filesystem": "smbfs", "encrypted": null,
+      "write_mib_s": 30, "read_mib_s": 60, "small_files_s": 5,
+      "measured_on": "2030-01-15", "reserve_gib": 100,
+      "accepts": ["archive", "backup", "media"]
+    }
+  ],
+  "object_storage": [
+    {
+      "name": "offsite", "provider": "s3-compatible", "role": "cold",
+      "bucket_hint": "example-archive", "encrypted": true,
+      "write_mib_s": 10, "read_mib_s": 20, "measured_on": "2030-01-15",
+      "cost_per_gib_month": 0.01, "egress_cost_per_gib": 0.05, "min_days": 30,
+      "accepts": ["archive", "backup"]
+    }
+  ],
+  "checks": [
+    {
+      "name": "existing space check",
+      "argv": ["/usr/local/bin/example-space-check", "--bytes", "{need_bytes}"],
+      "timeout_s": 10,
+      "exit_map": {"0": "yes", "10": "wait", "11": "no"},
+      "required": true
+    }
+  ]
+}
