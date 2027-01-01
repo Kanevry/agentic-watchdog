@@ -39,6 +39,8 @@ Never treat 3, 10 or 11 as a yes, and never lower `--need` to get a yes.
 - **Space is tight?** `awd plan` lists what could be cleaned up and why the rest stays. Show it to the person. It is a proposal and no permission to delete.
 - **Is one worktree or process done?** Gather the facts yourself, then `awd score facts.json`. 0 may go now, 10 may go after `data.wait_h` hours, 11 stays, 3 a fact is missing. Never fill in a fact you have not checked. Facts go stale, so check again right before anybody acts on a verdict.
 
+`plan`, `score` and `measure` need a config file. Without one they end with code 2. Without a readable, non-empty file in `keep_lists`, `plan` proposes nothing and `score` lets nothing go. Tell the person, do not write the config yourself.
+
 Facts for a worktree:
 
 ```json
@@ -62,6 +64,8 @@ Ask the person before you install anything. It needs Python 3.9 or later, on mac
 ```
 pipx install git+https://github.com/Kanevry/agentic-watchdog
 ```
+
+`uvx` alone does not keep the command.
 
 To let an agent find this skill, copy the folder `skills/agentic-watchdog` to:
 

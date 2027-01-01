@@ -8,18 +8,20 @@
 - Tests use temporary folders and made-up data only. No real names, hosts or paths in code, tests, examples or commit messages.
 - Write the failing test first.
 
-## Layout
+## Where things are
 
-| File | Job |
-|---|---|
-| `output.py`, `config.py`, `paths.py` | output and exit codes, configuration, path patterns |
-| `space.py`, `journal.py`, `measure.py` | free space, stage, forecast; journal; folder sizes |
-| `environment.py`, `checks.py`, `leases.py` | declared volumes and their live state; the configured checks; reservations |
-| `advise.py` | where work belongs and whether it fits, pure functions |
-| `detect.py`, `defaults.py`, `units.py` | config suggestion for `init`; the config in memory if there is no file; sizes and durations |
-| `plan.py`, `score.py` | clean-up proposals; locks and points |
-| `commands/` | one module per command with `register(subparsers)` and `run(args) -> int`, listed in `commands/__init__.py` |
+[docs/architecture.md](docs/architecture.md) has the modules, the way of one question through them, and a table "where to change what". Read it before you change code, and keep it up to date.
 
-The product name is in `NAME` in `agentic_watchdog/__init__.py`, apart from the package name, `pyproject.toml` and the documents.
+- People come first to `README.md`. Keep it short, details belong in `docs/`.
+- What agents of other people read is in `skills/agentic-watchdog/SKILL.md` and `docs/agents.md`. Change both if exit codes or the basic call change.
+- What is open or known not to work is in `docs/ideas.md`. What is not accepted is in `CONTRIBUTING.md`.
+- The product name is in `NAME` in `agentic_watchdog/__init__.py`, apart from the package name, `pyproject.toml` and the documents.
 
-Tests: `python3 -m unittest discover -s tests -t .`
+## Before you say it is done
+
+```bash
+python3 -m unittest discover -s tests -t .
+python3 -m agentic_watchdog can-start --need 1M --kind build
+```
+
+Then run the commands you changed in the documents, and add a line to `CHANGELOG.md`.

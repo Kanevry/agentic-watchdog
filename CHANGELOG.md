@@ -13,3 +13,4 @@ First public release. It reads, answers and plans. It deletes, moves and ends no
 - Volumes that share their space count once. What cannot be measured is never a yes.
 - Stable exit codes and one JSON format for every command.
 - A skill for coding agents in `skills/agentic-watchdog`.
+- Guides in `docs`: for agents, all commands, how it measures, volumes, architecture, open ideas.

@@ -1,10 +1,32 @@
-# Environment: volumes, checks, leases, advice
+# Volumes, checks and leases
 
-You declare the storage of a machine once. The tool adds what it can see right now (mounted or not, free space) and answers two questions: can this work start, and where does it belong. It reads and advises. It deletes, moves and ends nothing of yours.
+This is the full reference. For a start, read [Several disks](#several-disks). The rest is for your own config file.
 
-**Without a config file** the commands `can-start`, `advise`, `volumes`, `status` and `lease` detect the mounted volumes and the one of the current folder. `/etc`, `/usr`, `/var`, `/var/lib` and `/var/log` are left out, unless you work there; your own mount points below `/var` are not. Each keeps a reserve of 10 GiB, or a tenth of the volume if that is less. The name of a volume is its mount point then, such as `/mnt/work`; the short names that `init` prints work only after you have saved its output as your config. Roles are guesses, speeds are unknown, and a warning says that defaults are in use. Nothing is written except leases. A config that exists but is broken, or one you name that is missing, is an error and never replaced by defaults.
+## Several disks
 
-`init` prints a first config with the volumes it finds. It writes nothing. Roles are guesses and speeds are `null` until you measure them. A full example is in [`examples/workstation-with-nas-and-s3.json`](../examples/workstation-with-nas-and-s3.json).
+You need no config file for this. See what there is, then ask where the work fits:
+
+```bash
+awd volumes
+awd advise --need 5G --kind worktree
+awd can-start --need 5G --kind worktree --volume /Volumes/Work
+```
+
+`advise` ranks the places and says why the others are out. `can-start --volume` gives the yes for the place you chose. Without a config file the name of a volume is its mount point, here `/Volumes/Work`.
+
+If you want short names, your own reserves, or the speed of each disk to count, write a config file: [how to get one](commands.md#the-config-file), [an example with several volumes](../examples/workstation-with-nas-and-s3.json).
+
+## Without a config file
+
+The commands `can-start`, `advise`, `volumes`, `status` and `lease` detect the mounted volumes and the one of the current folder.
+
+- Each volume keeps a reserve of 10 GiB, or a tenth of the volume if that is less. A warning says that these defaults are in use. That is normal.
+- `/etc`, `/usr`, `/var`, `/var/lib` and `/var/log` are left out, unless you work there. Your own mount points below `/var` are not.
+- Roles are guesses and speeds are unknown.
+- Nothing is written except leases.
+- A config that exists but is broken, or one you name that is missing, is an error and never replaced by defaults.
+
+`init` prints a first config with the volumes it finds. It writes nothing. Roles are guesses and speeds are `null` until you measure them. The short names it prints work only after you have saved its output as your config.
 
 ## Volumes
 
@@ -22,6 +44,19 @@ You declare the storage of a machine once. The tool adds what it can see right n
 | `cost_per_gib_month`, `note` | optional |
 
 **Shared space counts once.** Several mount points of one device are one space. The answer names the one around your folder, and only that one decides whether you can write. Volumes of one pool, such as two APFS volumes in one container, have one budget: all their leases and the highest reserve. On macOS the pool is read from `diskutil info`. Elsewhere, two volumes that report the same size and nearly the same free space count as shared. Two APFS, Btrfs or ZFS volumes with other numbers may still share their space. Until `pool` is set for both, the leases on each count on the other, the higher reserve applies to both, and a warning names them. A yes stays possible.
+
+**Example: a growing disk image on an external disk.** The image may grow up to its own size, but every new block comes from the disk below it, and that disk needs room for other things too. So both get a reserve, and `backed_by` ties them together:
+
+```json
+"volumes": [
+  {"name": "big-disk", "path": "/Volumes/BigDisk", "role": "bulk", "kind": "external",
+   "filesystem": "exfat", "reserve_gib": 50},
+  {"name": "projects", "path": "/Volumes/Projects", "role": "work", "kind": "image",
+   "filesystem": "apfs", "backed_by": "big-disk", "reserve_gib": 10}
+]
+```
+
+If `projects` shows 300 GiB free and `big-disk` 80 GiB, there is room for 30 GiB of work in `projects`, not for 290: the 50 GiB on `big-disk` stay free.
 
 `object_storage` entries have `name`, `provider`, `role: cold`, `bucket_hint`, speeds, `cost_per_gib_month`, `egress_cost_per_gib`, `min_days`, `encrypted`, `accepts`, `rejects`. They are declared facts only: nothing is contacted, so they never turn `can-start` into a yes.
 
@@ -90,14 +125,14 @@ Before you retire an existing check, run both on the same cases. This tool looks
 awd advise --need 5G --files 40000 --kind worktree
 ```
 
-It ranks the targets with estimated duration, free space afterwards and cost, and names the reason for every target it leaves out. The main rules:
+`advise` ranks the targets with estimated duration, free space afterwards and cost, and names the reason for every target it leaves out. The main rules:
 
 - `advise` does not run your checks. Before you start at the place it names, ask `can-start --volume NAME`.
 - Object storage is listed but not checked. If nothing else is left, the exit code is not 0.
 - Active work does not go to cold or object storage.
 - Many small files do not go directly to FAT, exFAT or a slow network volume. Archives are packed first.
 - Backups prefer encrypted targets.
-- With `--only-copy`, one cold target alone is not enough.
+- With `--only-copy`, one cold target alone is not enough. Targets that are known to share their space count as one. It does not check whether two targets are on the same physical disk, such as two partitions, and it does not notice a pool that neither the system nor the config names, such as one of ZFS. Set the same `pool` for those, or choose the second place yourself.
 - A volume that is missing or does not answer is named as such. It counts neither as full nor as free.
 - If a volume or the one below a disk image gives no answer, if nobody knows where a disk image is stored, or if macOS gives no usable facts about a disk, there is no yes for it, and its leases count on every volume. The startup disk of a Mac still gets an answer: it is taken for no image, all leases count there, and a warning says so.
 - Two volumes that may share their space, such as two ZFS datasets, can get a yes. It counts the leases and the higher reserve of both.
@@ -123,3 +158,5 @@ A lease tells other callers that space is spoken for. Check and reservation happ
 - Space shared in ways that neither the system nor the config tells, such as quotas or thin volumes.
 - Whether you may write to the volume, and how many more files it can hold.
 - Quotas of a network share, if the share does not report them.
+
+Not yet tested on real machines: separate drives under Linux, USB and network drives, and ZFS.
